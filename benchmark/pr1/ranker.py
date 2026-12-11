@@ -1,5 +1,5 @@
 """
-src/ranker.py - Intelligent Multi-Factor Candidate Ranking Engine.
+benchmark/pr1/ranker.py - Intelligent Multi-Factor Candidate Ranking Engine.
 Fuses semantic, lexical, experience, and fraud detection penalties.
 """
 
@@ -7,9 +7,9 @@ from __future__ import annotations
 from typing import List, Dict, Any
 import numpy as np
 
-from src.loader import build_candidate_text
-from src.matcher import SemanticMatcher, LexicalBM25Matcher
-from src.fraud_detector import inspect_candidate_authenticity
+from benchmark.pr1.loader import build_candidate_text
+from benchmark.pr1.matcher import SemanticMatcher, LexicalBM25Matcher
+from benchmark.pr1.fraud_detector import inspect_candidate_authenticity
 
 
 class CandidateRanker:

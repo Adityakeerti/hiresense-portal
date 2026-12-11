@@ -1,59 +1,28 @@
 #!/usr/bin/env python3
 """
-main.py - SmartHire Candidate Ranking & Screening CLI Entrypoint.
+Hire Sense PR-1 command-line baseline.
 
 Usage:
-  python main.py
-  python main.py --candidates dataset/sample_candidates.json --jd dataset/job_description.docx
-  python main.py --candidates dataset/candidates.jsonl --limit 50 --out my_results.csv
+  python -m benchmark.pr1.main
+  python -m benchmark.pr1.main --candidates dataset/synthetic/candidates.jsonl --limit 50
 """
 
 import argparse
 import csv
-import os
 import sys
 import time
-from pathlib import Path
 
-# Add project root to sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(PROJECT_ROOT))
-
-from src.loader import load_job_description, load_candidates
-from src.ranker import CandidateRanker
-
-
-def find_default_file(filename_candidates: list[str]) -> Path:
-    """Helper to locate default dataset files whether relative or in dataset folder."""
-    for fn in filename_candidates:
-        p = Path(fn)
-        if p.exists():
-            return p
-        p_rel = PROJECT_ROOT / fn
-        if p_rel.exists():
-            return p_rel
-    # Fallback search inside dataset/
-    for fn in filename_candidates:
-        found = list(PROJECT_ROOT.glob(f"**/{Path(fn).name}"))
-        if found:
-            return found[0]
-    return Path(filename_candidates[0])
+from benchmark.pr1.loader import load_job_description, load_candidates
+from benchmark.pr1.ranker import CandidateRanker
+from hiresense.data import SYNTHETIC_DIR
 
 
 def parse_args():
-    default_jd = find_default_file([
-        "sample_data/job_description.docx",
-        "dataset/[PUB] India_runs_data_and_ai_challenge/India_runs_data_and_ai_challenge/job_description.docx",
-        "dataset/job_description.docx",
-    ])
-    default_cands = find_default_file([
-        "sample_data/sample_candidates.json",
-        "dataset/[PUB] India_runs_data_and_ai_challenge/India_runs_data_and_ai_challenge/sample_candidates.json",
-        "dataset/sample_candidates.json",
-    ])
+    default_jd = SYNTHETIC_DIR / "job_description.docx"
+    default_cands = SYNTHETIC_DIR / "sample_candidates.json"
 
     parser = argparse.ArgumentParser(
-        description="SmartHire - AI-Based Candidate Screening & Ranking"
+        description="Hire Sense - AI-Based Candidate Screening & Ranking"
     )
     parser.add_argument(
         "--candidates", "-c",
@@ -105,7 +74,7 @@ def main():
     args = parse_args()
 
     print("=" * 80)
-    print("  SmartHire: AI-Based Smart Hiring and Recruitment Portal")
+    print("  Hire Sense: AI-Based Smart Hiring and Recruitment Portal")
     print("  Intelligent Candidate Screening & Anti-Fraud Evaluation")
     print("=" * 80)
 

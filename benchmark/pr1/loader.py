@@ -1,5 +1,5 @@
 """
-src/loader.py - Data ingestion & text representation for SmartHire.
+src/loader.py - Data ingestion & text representation for Hire Sense.
 Handles loading job descriptions (.docx/.txt) and candidate profiles (.json/.jsonl).
 """
 
