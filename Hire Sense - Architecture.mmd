@@ -1,0 +1,23 @@
+flowchart LR
+    profiles["Candidate pool<br/>Structured résumés or synthetic profiles"]
+    index["Index profile evidence<br/>MiniLM passage vectors, BM25 index<br/>and consistency checks"]
+    job["Job description<br/>Role requirements and hiring conditions"]
+    parse["Extract role criteria<br/>Skills, duties, exclusions, location,<br/>work mode and notice period"]
+    score["Score nine features<br/>Combine passage coverage, BM25, skills,<br/>experience and practical constraints"]
+    shortlist["Rank and explain<br/>Apply the consistency multiplier and sort.<br/>Show evidence and gaps for each result."]
+
+    profiles --> index
+    job --> parse
+    index --> score
+    parse --> score
+    score --> shortlist
+
+    classDef offline fill:#D6E9E3,stroke:#8CB6AA,color:#102F31;
+    classDef request fill:#F4E3D7,stroke:#CFAB98,color:#102F31;
+    classDef fusion fill:#102F31,stroke:#102F31,color:#FFFFFF;
+    classDef output fill:#08665F,stroke:#08665F,color:#FFFFFF;
+    class profiles,index offline;
+    class job,parse request;
+    class score fusion;
+    class shortlist output;
+    linkStyle default stroke:#08766F,stroke-width:2px;
